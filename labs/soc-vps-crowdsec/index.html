@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOC numa VPS de produção, com CrowdSec, Loki e Grafana | Guilherme Millares</title>
+    <meta
+      name="description"
+      content="Lab de SOC num servidor exposto na internet: CrowdSec, fail2ban, Loki e Grafana, os ataques reais de 19/11 a 06/12/2026 classificados e mapeados no MITRE ATT&amp;CK, e o que eu aprendi."
+    />
+    <link rel="canonical" href="https://guimillares.github.io/portfolio/labs/soc-vps-crowdsec/" />
+    <meta name="theme-color" content="#0b0e14" />
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="SOC numa VPS de produção, com CrowdSec, Loki e Grafana" />
+    <meta
+      property="og:description"
+      content="Os ataques reais de 18 dias num servidor de produção, o que o CrowdSec e o fail2ban fizeram e o painel no Grafana."
+    />
+    <meta property="og:url" content="https://guimillares.github.io/portfolio/labs/soc-vps-crowdsec/" />
+    <meta
+      property="og:image"
+      content="https://guimillares.github.io/portfolio/assets/img/labs/soc-vps-crowdsec/share.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      (function (d) {
+        d.classList.replace("no-js", "js");
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("motion");
+        setTimeout(function () {
+          if (!window.gsap) d.classList.remove("motion");
+        }, 2500);
+      })(document.documentElement);
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../../assets/css/site.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "SOC numa VPS de produção, com CrowdSec, Loki e Grafana",
+        "inLanguage": "pt-BR",
+        "datePublished": "2026-12-08",
+        "image": "https://guimillares.github.io/portfolio/assets/img/labs/soc-vps-crowdsec/painel.webp",
+        "author": { "@type": "Person", "name": "Guilherme Millares", "url": "https://guimillares.github.io/portfolio/" },
+        "about": ["CrowdSec", "fail2ban", "Grafana", "Loki", "MITRE ATT&CK"],
+        "isBasedOn": "https://github.com/GuiMillares/lab-soc-crowdsec"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="nav" data-nav>
+      <div class="wrap">
+        <a class="brand" href="../../" aria-label="Guilherme Millares, início">
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" rx="6" fill="none" stroke="#00ffff" stroke-width="2" />
+            <path d="M8 10.5 12 14l-4 3.5M14.5 18.5H20" fill="none" stroke="#e7ebf1" stroke-width="2" />
+          </svg>
+          Guilherme Millares
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>Menu</button>
+        <ul class="nav-links" id="menu">
+          <li><a href="../../#labs">Labs</a></li>
+          <li><a href="../../#sobre">Sobre</a></li>
+          <li><a href="../../#experiencia">Experiência</a></li>
+          <li><a href="../../#contato">Contato</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="lab-hero" aria-labelledby="lab-title">
+        <div class="wrap">
+          <div class="lab-hero-copy">
+            <a class="back link" href="../../#labs" data-enter>Todos os labs</a>
+            <h1 id="lab-title" data-enter>SOC numa VPS de produção, com CrowdSec, Loki e Grafana</h1>
+            <p class="lab-lead" data-enter>
+              Um servidor de verdade, exposto na internet, usado como laboratório. A VPS transmite as rádios online
+              dos clientes da Castro Tech. Em cima dela montei detecção e bloqueio com o CrowdSec e o fail2ban,
+              coleta de logs com o Alloy e o Loki e um painel no estilo SIEM no Grafana.
+            </p>
+            <dl class="lab-meta" data-enter>
+              <div><dt>No ar desde</dt><dd>19/11/2026</dd></div>
+              <div><dt>Sistema</dt><dd>Ubuntu 26.04 e Docker</dd></div>
+              <div><dt>Dados desta página</dt><dd>19/11 a 06/12/2026</dd></div>
+              <div><dt>Código</dt><dd><a class="link" href="https://github.com/GuiMillares/lab-soc-crowdsec">lab-soc-crowdsec</a></dd></div>
+            </dl>
+          </div>
+          <a
+            class="shot shot--hero"
+            href="../../assets/img/labs/soc-vps-crowdsec/painel.webp"
+            data-enter="photo"
+            aria-label="Abrir o print do painel em tamanho real"
+          >
+            <img
+              src="../../assets/img/labs/soc-vps-crowdsec/painel.webp"
+              width="1600"
+              height="1240"
+              fetchpriority="high"
+              alt="Painel SOC da VPS no Grafana de 19 a 30/11/2026: 20 tentativas de login, 292 varreduras no SSH, 3 bans do fail2ban, 13.654 IPs bloqueados e 34.585 acessos web"
+            />
+          </a>
+        </div>
+      </section>
+
+      <section id="numeros" class="ground-2" aria-labelledby="numeros-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="numeros-title">O que chegou em 18 dias</h2>
+            <p>De 19/11 a 06/12/2026, sem contar os acessos da administração.</p>
+          </div>
+          <dl class="stats">
+            <div>
+              <dd data-count="289">289</dd>
+              <dt>IPs abriram a porta do SSH. 282 só testaram se ela respondia; 7 tentaram login.</dt>
+            </div>
+            <div>
+              <dd data-count="27">27</dd>
+              <dt>tentativas de login lentas, de 5 IPs, uma a cada 2,5 minutos em média.</dt>
+            </div>
+            <div>
+              <dd data-count="130">130</dd>
+              <dt>pedidos sondando falhas conhecidas no site, de 54 IPs.</dt>
+            </div>
+            <div>
+              <dd>0</dd>
+              <dt>logins aceitos de fora. O SSH só aceita chave, então nenhuma senha funciona.</dt>
+            </div>
+          </dl>
+          <p class="stats-note">
+            Na primeira semana foram 80 IPs de 35 países. 69 eram internet de casa ou de celular, quase sempre
+            aparelhos infectados que viraram robôs de varredura.
+          </p>
+        </div>
+      </section>
+
+      <section id="arquitetura" aria-labelledby="arq-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="arq-title">Como o servidor se defende</h2>
+            <p>Cinco passos, do pedido que chega da internet ao gráfico no painel.</p>
+          </div>
+
+          <div class="flow" data-flow>
+            <div class="flow-diagram">
+              <svg viewBox="0 0 520 560" role="img" aria-labelledby="flow-desc" data-diagram>
+                <title id="flow-desc">
+                  Arquitetura: a internet passa pelo firewall nftables até o SSH e o Caddy. O CrowdSec e o fail2ban
+                  leem os logs e mandam bloquear no firewall. Alloy, Loki, Prometheus e Grafana formam o painel.
+                </title>
+                <defs>
+                  <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0 0 10 5 0 10z" fill="context-stroke" />
+                  </marker>
+                </defs>
+
+                <rect class="group" data-node="obs" x="15" y="335" width="490" height="210" rx="12" />
+                <text class="group-label" data-node="obs" x="31" y="362">Painel, só por túnel SSH</text>
+
+                <g class="edges">
+                  <path data-edge="in_fw" d="M260 71V113" />
+                  <path data-edge="fw_ssh" d="M225 171C225 198 120 198 120 223" />
+                  <path data-edge="fw_caddy" d="M295 171C295 198 400 198 400 223" />
+                  <path data-edge="ssh_cs" d="M165 253H183" />
+                  <path data-edge="caddy_cs" d="M355 253H337" />
+                  <path data-edge="cs_fw" d="M260 225V173" />
+                  <path data-edge="capi_fw" d="M355 143H337" />
+                  <path data-edge="ssh_f2b" d="M60 225V173" />
+                  <path data-edge="f2b_fw" d="M165 143H183" />
+                  <path data-edge="ssh_alloy" d="M70 281V378" />
+                  <path data-edge="caddy_alloy" d="M430 281V300Q430 316 414 316H146Q130 316 130 332V378" />
+                  <path data-edge="cs_prom" d="M260 281V378" />
+                  <path data-edge="prom_graf" d="M330 406H348" />
+                  <path data-edge="alloy_loki" d="M100 432C100 480 140 501 188 501" />
+                  <path data-edge="loki_graf" d="M330 501C390 501 420 480 420 434" />
+                </g>
+
+                <g class="nodes">
+                  <g data-node="internet"><rect x="185" y="15" width="150" height="56" rx="8" /><text x="260" y="39">Internet</text><text class="sub" x="260" y="57">robôs e scanners</text></g>
+                  <g data-node="f2b"><rect x="15" y="115" width="150" height="56" rx="8" /><text x="90" y="139">fail2ban</text><text class="sub" x="90" y="157">5 falhas em 10 min</text></g>
+                  <g data-node="fw"><rect x="185" y="115" width="150" height="56" rx="8" /><text x="260" y="139">Firewall nftables</text><text class="sub" x="260" y="157">input e forward</text></g>
+                  <g data-node="capi"><rect x="355" y="115" width="150" height="56" rx="8" /><text x="430" y="139">Lista da comunidade</text><text class="sub" x="430" y="157">do CrowdSec</text></g>
+                  <g data-node="ssh"><rect x="15" y="225" width="150" height="56" rx="8" /><text x="90" y="249">SSH</text><text class="sub" x="90" y="267">só aceita chave</text></g>
+                  <g data-node="cs"><rect x="185" y="225" width="150" height="56" rx="8" /><text x="260" y="249">CrowdSec</text><text class="sub" x="260" y="267">parsers e cenários</text></g>
+                  <g data-node="caddy"><rect x="355" y="225" width="150" height="56" rx="8" /><text x="430" y="249">Caddy no Docker</text><text class="sub" x="430" y="267">os sites</text></g>
+                  <g data-node="alloy"><rect x="30" y="380" width="140" height="52" rx="8" /><text x="100" y="402">Alloy</text><text class="sub" x="100" y="420">coleta os logs</text></g>
+                  <g data-node="prom"><rect x="190" y="380" width="140" height="52" rx="8" /><text x="260" y="402">Prometheus</text><text class="sub" x="260" y="420">métricas</text></g>
+                  <g data-node="graf"><rect x="350" y="380" width="140" height="52" rx="8" /><text x="420" y="402">Grafana</text><text class="sub" x="420" y="420">o painel</text></g>
+                  <g data-node="loki"><rect x="190" y="475" width="140" height="52" rx="8" /><text x="260" y="497">Loki</text><text class="sub" x="260" y="515">guarda os logs</text></g>
+                </g>
+              </svg>
+            </div>
+
+            <ol class="flow-steps">
+              <li data-step data-nodes="internet fw ssh caddy" data-edges="in_fw fw_ssh fw_caddy">
+                <h3>O ataque chega</h3>
+                <p>
+                  Robôs do mundo inteiro testam a porta 22 do SSH e mandam pedidos aos sites, que rodam no Caddy
+                  dentro do Docker. Tudo passa antes pelo firewall.
+                </p>
+              </li>
+              <li data-step data-nodes="ssh caddy cs" data-edges="ssh_cs caddy_cs">
+                <h3>O CrowdSec lê os logs</h3>
+                <p>
+                  Ele lê o <code>auth.log</code> do SSH e os acessos do Caddy em JSON, passa cada linha pelos parsers
+                  e compara com cenários de ataque: força bruta, varredura e sondagem de falhas conhecidas.
+                </p>
+              </li>
+              <li data-step data-nodes="cs fw capi" data-edges="cs_fw capi_fw" data-block="fw">
+                <h3>A decisão vira bloqueio</h3>
+                <p>
+                  Quando um cenário dispara, o bouncer põe o IP no nftables, nas entradas <code>input</code> e
+                  <code>forward</code>. O forward protege os contêineres, porque o Docker publica as portas por fora
+                  do ufw. A lista da comunidade entra no mesmo firewall.
+                </p>
+              </li>
+              <li data-step data-nodes="ssh f2b fw" data-edges="ssh_f2b f2b_fw" data-block="fw">
+                <h3>O fail2ban conta junto</h3>
+                <p>
+                  Com 5 falhas em 10 minutos, ele pega o ataque lento que o cenário padrão do CrowdSec deixa passar.
+                  Por isso os dois ficam ligados.
+                </p>
+              </li>
+              <li
+                data-step
+                data-nodes="ssh caddy cs obs alloy prom graf loki"
+                data-edges="ssh_alloy caddy_alloy cs_prom prom_graf alloy_loki loki_graf"
+              >
+                <h3>Tudo vai para o painel</h3>
+                <p>
+                  O Alloy leva os logs ao Loki, o Prometheus guarda as métricas do CrowdSec e o Grafana junta os dois.
+                  O painel não fica exposto: só abre por um túnel SSH.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="painel" class="ground-2" aria-labelledby="painel-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="painel-title">O painel no Grafana</h2>
+            <p>
+              Uma versão do painel para prints públicos, sem os quadros de log e com o último número dos IPs
+              escondido. Na primeira semana, os totais do painel bateram com a contagem direta nos logs.
+            </p>
+          </div>
+
+          <div class="shots">
+            <div class="shot-row">
+              <div class="shot-text">
+                <h3>SSH hora a hora</h3>
+                <p>
+                  Varreduras em azul e tentativas de login em amarelo, de 19 a 30/11. O pico amarelo é a noite de
+                  23/11, quando três IPs da DigitalOcean tentaram 15 logins em meia hora.
+                </p>
+              </div>
+              <a class="shot" href="../../assets/img/labs/soc-vps-crowdsec/painel-ssh-por-hora.webp" data-reveal aria-label="Abrir o gráfico de SSH por hora em tamanho real">
+                <img
+                  src="../../assets/img/labs/soc-vps-crowdsec/painel-ssh-por-hora.webp"
+                  width="1600"
+                  height="297"
+                  loading="lazy"
+                  alt="Gráfico de barras do Grafana com varreduras e tentativas de login no SSH por hora, de 19 a 30/11/2026"
+                />
+              </a>
+            </div>
+
+            <div class="shot-row">
+              <div class="shot-text">
+                <h3>Quem tentou e com qual usuário</h3>
+                <p>
+                  Os usuários vêm de dicionários prontos: ubuntu é o padrão das imagens de nuvem, pi é o do Raspberry
+                  Pi, sol aparece em servidores da rede Solana e os nomes turcos vêm de uma lista feita para
+                  servidores na Turquia.
+                </p>
+              </div>
+              <a class="shot" href="../../assets/img/labs/soc-vps-crowdsec/painel-tabelas.webp" data-reveal aria-label="Abrir as tabelas de IPs e usuários em tamanho real">
+                <img
+                  src="../../assets/img/labs/soc-vps-crowdsec/painel-tabelas.webp"
+                  width="1600"
+                  height="349"
+                  loading="lazy"
+                  alt="Tabelas do Grafana: IPs que mais tentaram login, usuários mais testados (ubuntu, sol, pi, ahmet, ali, huseyin) e IPs que mais fizeram varredura"
+                />
+              </a>
+            </div>
+
+            <div class="shot-row shot-row--split">
+              <div class="shot-text">
+                <h3>A lista da comunidade</h3>
+                <p>
+                  O CrowdSec recebe IPs que atacaram outros servidores pelo mundo e bloqueia todos no firewall, por
+                  motivo: força bruta, varredura, exploração. Em 30/11 eram 13.654 IPs. Nenhum dos que tentaram login
+                  ou sondaram o site estava nela.
+                </p>
+              </div>
+              <a class="shot" href="../../assets/img/labs/soc-vps-crowdsec/painel-decisoes.webp" data-reveal aria-label="Abrir as decisões por motivo em tamanho real">
+                <img
+                  src="../../assets/img/labs/soc-vps-crowdsec/painel-decisoes.webp"
+                  width="1200"
+                  height="519"
+                  loading="lazy"
+                  alt="Decisões ativas por motivo no Grafana: http:crawl 4530, http:bruteforce 4112, ssh:bruteforce 1894, http:scan 1262, http:exploit 1256"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tipos" aria-labelledby="tipos-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="tipos-title">Os ataques, por tipo</h2>
+            <p>
+              Os ataques reais da VPS, classificados nos nove tipos do lab de ataques simulados por um script que só
+              lê os logs.
+            </p>
+          </div>
+          <div class="table-scroll">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Na VPS, de 19/11 a 06/12</th>
+                  <th scope="col">O que a VPS fez</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Varredura de portas</th><td>282 IPs só abriram a porta 22 (467 conexões); outros 7 abriram e tentaram login</td><td>Nenhum ban nem alerta para quem só abriu a porta</td></tr>
+                <tr><th scope="row">Força bruta rápida</th><td>Nenhum IP com 5 ou mais tentativas em 60 segundos</td><td class="none">Sem caso no período</td></tr>
+                <tr><th scope="row">Força bruta lenta</th><td>5 IPs, 27 tentativas, uma a cada 2,5 minutos em média</td><td>fail2ban baniu 4; nenhum alerta do CrowdSec</td></tr>
+                <tr><th scope="row">Uma senha, muitos usuários</th><td>1 IP com 5 usuários diferentes (ahmet, mehmet, mustafa, ali, huseyin)</td><td>Banido pelo fail2ban</td></tr>
+                <tr><th scope="row">Vários IPs, poucas tentativas cada</th><td>Nenhum grupo pelo critério do script</td><td class="none">Sem caso no período</td></tr>
+                <tr><th scope="row">Varredura de páginas</th><td>Nenhum IP chegou a 10 páginas diferentes com 404</td><td class="none">Sem caso no período</td></tr>
+                <tr><th scope="row">Sondagem de falhas</th><td>54 IPs, 130 pedidos: <code>/boaform</code>, <code>/HNAP1</code>, <code>xmlrpc.php</code>, <code>wp-login.php</code>, <code>/.git/config</code></td><td>1 alerta do CrowdSec (<code>netgear_rce</code>)</td></tr>
+                <tr><th scope="row">Login com a senha certa</th><td>Nenhum login aceito de fora</td><td class="none">Sem caso no período</td></tr>
+                <tr><th scope="row">IP banido acessando o site</th><td>Nenhum IP banido pediu o site durante o ban</td><td class="none">Sem caso no período</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="ritmo" class="ground-2" aria-labelledby="ritmo-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="ritmo-title">Duas segundas-feiras, o mesmo ritmo</h2>
+            <p>
+              Os cinco IPs da força bruta lenta vieram em duas segundas, entre 19h45 e 20h45, com uma tentativa a
+              cada 2,5 minutos em média. Nesse ritmo, 5 tentativas levam uns 10 minutos, bem no limite da regra do
+              fail2ban. Parece um mesmo operador trocando de IP, mas é inferência pelo padrão, não prova. Cada traço
+              é uma tentativa, espaçada pelo intervalo médio do IP.
+            </p>
+          </div>
+
+          <div class="rhythm" data-rhythm>
+            <div class="rhythm-axis" aria-hidden="true">
+              <span style="left: 7.14%">19h45</span>
+              <span style="left: 28.57%">20h00</span>
+              <span style="left: 50%">20h15</span>
+              <span style="left: 71.43%">20h30</span>
+              <span style="left: 92.86%">20h45</span>
+            </div>
+            <ol class="rhythm-rows">
+              <li class="rhythm-row">
+                <div class="rhythm-who"><span class="ip">192.241.152.x</span><span>seg 30/11, root, 7 tentativas</span></div>
+                <div class="rhythm-track" aria-label="7 tentativas das 19h46 às 20h01, sem ban">
+                  <i style="left: 8.57%"></i><i style="left: 12.14%"></i><i style="left: 15.71%"></i><i style="left: 19.29%"></i><i style="left: 22.86%"></i><i style="left: 26.43%"></i><i style="left: 30%"></i>
+                </div>
+                <span class="rhythm-out">sem ban</span>
+              </li>
+              <li class="rhythm-row">
+                <div class="rhythm-who"><span class="ip">159.89.53.x</span><span>seg 30/11, ethereum, eth, ether</span></div>
+                <div class="rhythm-track" aria-label="5 tentativas das 19h52 às 20h02, banido na quinta">
+                  <i style="left: 17.14%"></i><i style="left: 20.71%"></i><i style="left: 24.29%"></i><i style="left: 27.86%"></i><i class="is-ban" style="left: 31.43%"></i>
+                </div>
+                <span class="rhythm-out is-ban">ban</span>
+              </li>
+              <li class="rhythm-row">
+                <div class="rhythm-who"><span class="ip">24.199.84.x</span><span>seg 23/11, ubuntu</span></div>
+                <div class="rhythm-track" aria-label="5 tentativas das 20h16 às 20h25, banido na quinta">
+                  <i style="left: 51.43%"></i><i style="left: 54.64%"></i><i style="left: 57.86%"></i><i style="left: 61.07%"></i><i class="is-ban" style="left: 64.29%"></i>
+                </div>
+                <span class="rhythm-out is-ban">ban</span>
+              </li>
+              <li class="rhythm-row">
+                <div class="rhythm-who"><span class="ip">67.205.170.x</span><span>seg 23/11, sol, paladin</span></div>
+                <div class="rhythm-track" aria-label="5 tentativas das 20h31 às 20h41, banido na quinta">
+                  <i style="left: 72.86%"></i><i style="left: 76.43%"></i><i style="left: 80%"></i><i style="left: 83.57%"></i><i class="is-ban" style="left: 87.14%"></i>
+                </div>
+                <span class="rhythm-out is-ban">ban</span>
+              </li>
+              <li class="rhythm-row">
+                <div class="rhythm-who"><span class="ip">174.138.32.x</span><span>seg 23/11, cinco nomes turcos</span></div>
+                <div class="rhythm-track" aria-label="5 tentativas das 20h32 às 20h43, banido na quinta">
+                  <i style="left: 74.29%"></i><i style="left: 78.21%"></i><i style="left: 82.14%"></i><i style="left: 86.07%"></i><i class="is-ban" style="left: 90%"></i>
+                </div>
+                <span class="rhythm-out is-ban">ban</span>
+              </li>
+            </ol>
+            <span class="rhythm-head" aria-hidden="true" data-rhythm-head></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="ataque-simulado" aria-labelledby="sim-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="sim-title">O mesmo ataque, provocado de propósito</h2>
+            <p>
+              Na VPS o bloqueio está ligado, então eu só vejo o que chega até o servidor. Para ver o ataque inteiro,
+              montei no Hyper-V um alvo igual à VPS e um Kali, com o CrowdSec e o fail2ban em modo só detecção.
+            </p>
+          </div>
+
+          <div class="sim">
+            <div class="sim-text prose">
+              <h3>Ataque 2: força bruta rápida no SSH</h3>
+              <p>
+                Em 02/12, o hydra do Kali fez 39 tentativas de login com senhas erradas. O CrowdSec abriu o alerta
+                <code>ssh-bf</code> 3 segundos depois da primeira, com 6 eventos, e o <code>ssh-slow-bf</code> 3
+                segundos mais tarde, com 11. O fail2ban baniu o Kali aos 7 segundos.
+              </p>
+              <p>
+                Os dois pegaram, mas cada um conta um tipo diferente de linha do log. Na VPS isso apareceu em 02/12: um
+                IP fez 4 tentativas em poucos segundos, o CrowdSec baniu e o fail2ban não chegou ao limite.
+              </p>
+              <p>
+                <a href="https://github.com/GuiMillares/lab-soc-crowdsec/tree/main/ataques-simulados">Roteiro dos nove ataques no GitHub</a>
+              </p>
+            </div>
+            <a class="shot" href="../../assets/img/labs/soc-vps-crowdsec/ataque-02-crowdsec.webp" data-reveal aria-label="Abrir o alerta do CrowdSec em tamanho real">
+              <img
+                src="../../assets/img/labs/soc-vps-crowdsec/ataque-02-crowdsec.webp"
+                width="692"
+                height="439"
+                loading="lazy"
+                alt="Saída do cscli alerts inspect: alerta crowdsecurity/ssh-bf com 6 eventos do IP 10.10.10.20 e decisão de ban"
+              />
+            </a>
+          </div>
+
+          <div class="sim-strips">
+            <a class="shot" href="../../assets/img/labs/soc-vps-crowdsec/ataque-02-numeros.webp" data-reveal aria-label="Abrir os números do ataque 2 em tamanho real">
+              <img
+                src="../../assets/img/labs/soc-vps-crowdsec/ataque-02-numeros.webp"
+                width="1600"
+                height="215"
+                loading="lazy"
+                alt="Painel do lab no Grafana entre 17h18 e 17h25 de 02/12: 39 tentativas de login, 1 ban do fail2ban, 2 alertas do CrowdSec e 2 IPs bloqueados"
+              />
+            </a>
+            <a class="shot" href="../../assets/img/labs/soc-vps-crowdsec/ataque-02-alertas.webp" data-reveal aria-label="Abrir os alertas e o ban do ataque 2 em tamanho real">
+              <img
+                src="../../assets/img/labs/soc-vps-crowdsec/ataque-02-alertas.webp"
+                width="1030"
+                height="334"
+                loading="lazy"
+                alt="Alertas ssh-bf e ssh-slow-bf do CrowdSec e o ban do fail2ban para 10.10.10.20 às 17h20 de 02/12"
+              />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="aprendizados" class="ground-2" aria-labelledby="aprendi-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="aprendi-title">O que aprendi</h2>
+          </div>
+          <ol class="lessons">
+            <li>
+              <h3>A lista da comunidade não cobriu nenhum atacante</h3>
+              <p>
+                Ela bloqueia milhares de IPs, mas quem bate numa VPS pequena é varredura miúda, que troca de IP o
+                tempo todo. Nenhum dos atacantes daqui estava nela.
+              </p>
+            </li>
+            <li>
+              <h3>A regra padrão deixou passar o ataque lento</h3>
+              <p>
+                O cenário <code>ssh-slow-bf</code> precisa de mais de 10 falhas sem folga de 1 minuto. Um IP errou 5
+                vezes em 11 minutos e passou; o fail2ban, com 5 falhas em 10 minutos, pegou.
+              </p>
+            </li>
+            <li>
+              <h3>O Docker passa por fora do ufw</h3>
+              <p>
+                Sem o hook <code>forward</code> no bouncer, um IP banido continuaria acessando os sites que rodam nos
+                contêineres.
+              </p>
+            </li>
+            <li>
+              <h3>Contar log exige cuidado</h3>
+              <p>
+                No Ubuntu 26.04 o processo virou <code>sshd-session</code>, e o sudo grava no mesmo log os comandos
+                que citam linhas de ataque. As duas coisas distorcem uma contagem ingênua.
+              </p>
+            </li>
+            <li>
+              <h3>Falso positivo também é ataque ao negócio</h3>
+              <p>
+                O player de um dos sites pedia um arquivo inexistente várias vezes. Os cenários de muitos 404 ficaram
+                em simulação para não banir ouvintes de verdade.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="mitre" aria-labelledby="mitre-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="mitre-title">Mapa no MITRE ATT&amp;CK</h2>
+          </div>
+          <div class="table-scroll">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Tática</th>
+                  <th scope="col">Técnica</th>
+                  <th scope="col">Onde apareceu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Reconhecimento (TA0043)</th><td>T1595, varredura ativa</td><td>Conexões que só testam se a porta 22 responde</td></tr>
+                <tr><th scope="row">Acesso a credenciais (TA0006)</th><td>T1110, força bruta</td><td>Tentativas de login com listas de usuários, rápidas e lentas</td></tr>
+                <tr><th scope="row">Acesso inicial (TA0001)</th><td>T1190, exploração de aplicação exposta</td><td>Sondagens de roteadores e WordPress, com 1 alerta <code>netgear_rce</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="next">
+            <h3>Próximos passos</h3>
+            <ul>
+              <li>Um cenário próprio no CrowdSec para a força bruta lenta, testado em simulação.</li>
+              <li>Os outros oito ataques do lab no Hyper-V.</li>
+              <li>Mudar a porta do SSH e comparar o antes e o depois no painel.</li>
+              <li>Alerta do Grafana no Telegram para login aceito de IP desconhecido.</li>
+              <li>Repetir o lab com o Wazuh numa VPS separada.</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="https://github.com/GuiMillares/lab-soc-crowdsec">Ver o código no GitHub</a>
+              <a class="btn btn--ghost" href="../../#labs">Voltar para os labs</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <span>© 2026 Guilherme Millares</span>
+        <a class="link" href="https://github.com/GuiMillares/portfolio">Código deste site no GitHub</a>
+      </div>
+    </footer>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js"></script>
+    <script defer src="../../assets/js/site.js"></script>
+    <script defer src="../../assets/js/lab.js"></script>
+  </body>
+</html>

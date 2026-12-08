@@ -1,192 +1,312 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guilherme Millares | Infraestrutura, redes e segurança</title>
+    <meta
+      name="description"
+      content="Portfólio do Guilherme Millares: labs de segurança num servidor de produção, com CrowdSec, fail2ban, Loki e Grafana, e a experiência em suporte N2, NOC e infraestrutura."
+    />
+    <link rel="canonical" href="https://guimillares.github.io/portfolio/" />
+    <meta name="theme-color" content="#0b0e14" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Portfólio de Guilherme, desenvolvedor web freelancer especializado em soluções digitais criativas.">
-    <title>Guilherme | Desenvolvedor Web</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Guilherme Millares | Infraestrutura, redes e segurança" />
+    <meta
+      property="og:description"
+      content="Labs de segurança num servidor de produção: os ataques reais, o que o CrowdSec e o fail2ban fizeram e o painel no Grafana."
+    />
+    <meta property="og:url" content="https://guimillares.github.io/portfolio/" />
+    <meta property="og:image" content="https://guimillares.github.io/portfolio/assets/img/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-<body>
+    <script>
+      // Animação só com movimento liberado; se o GSAP não carregar, tudo aparece mesmo assim.
+      (function (d) {
+        d.classList.replace("no-js", "js");
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("motion");
+        setTimeout(function () {
+          if (!window.gsap) d.classList.remove("motion");
+        }, 2500);
+      })(document.documentElement);
+    </script>
 
-    <header class="bg-gray-900 text-white text-center py-16">
-        <h1 class="text-4xl font-bold mb-2">Olá, eu sou o Guilherme</h1>
-        <p class="text-lg text-gray-300">Desenvolvedor Web • Freelancer</p>
-    </header>
-    <section id="sobre" class="bg-white text-gray-800 py-16 px-4 text-center">
-        <h2 class="text-3xl font-semibold mb-4">Sobre Mim</h2>
-        <p class="max-w-2xl mx-auto text-lg leading-relaxed text-black">Sou um entusiasta apaixonado por tecnologia e
-            soluções
-            criativas. Gosto de transformar ideias em
-            experiências digitais reais.</p>
-        <p class="max-w-2xl mx-auto text-lg leading-relaxed text-black">Tenho experiência com HTML, CSS, JavaScript,
-            Suporte Técnico e estou sempre aprendendo novas ferramentas para
-            entregar o melhor para meus clientes.</p>
-    </section>
-    <section id="servicos" class="bg-gray-100 py-16 px-4 text-center">
-        <h2 class="text-3xl font-semibold mb-8">Serviços</h2>
-        <ul class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <li class="card perspective h-64">
-                <div
-                    class="card-inner w-full h-full relative transform transition-transform duration-700 [transform-style:preserve-3d] hover:[transform:rotateY(180deg)]">
-                    <!--Frente do cartão-->
-                    <div class="card-front bg-white rounded-lg shadow p-6">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="size-10 mx-auto block">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z" />
-                        </svg>
-                    </div>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/site.css" />
 
-                    <!-- Verso do cartão -->
-                    <div class="card-back bg-indigo-400 rounded-lg shadow p-6 text-center">
-                        <h3 class="text-xl font-medium mb-2 text-white">Suporte Técnico</h3>
-                        <p>Resolução de problemas, manutenção e suporte para sistemas e redes.</p>
-                    </div>
-            </li>
-            <li class="card perspective h-64">
-                <div
-                    class="card-inner w-full h-full relative transform transition-transform duration-700 [transform-style:preserve-3d] hover:[transform:rotateY(180deg)]">
-                    <!--Frente do cartão-->
-                    <div class="card-front bg-white rounded-lg shadow p-6">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5}
-                            stroke="currentColor" class="size-12 mx-auto block">
-                            <path strokeLinecap="round" strokeLinejoin="round"
-                                d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
-                        </svg>
-                    </div>
-                    <!-- Verso do cartão -->
-                    <div class="card-back bg-indigo-400 rounded-lg shadow p-6 text-center">
-                        <h3 class="text-xl font-medium mb-2 text-white">Desenvolvimento Web</h3>
-                        <p>Criação de landing pages modernas, responsivas e otimizadas.</p>
-                    </div>
-            </li>
-            <li class="card perspective h-64">
-                <div
-                    class="card-inner w-full h-full relative transform transition-transform duration-700 [transform-style:preserve-3d] hover:[transform:rotateY(180deg)]">
-                    <!--Frente do cartão-->
-                    <div class="card-front bg-white rounded-lg shadow p-6">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="size-10 mx-auto block">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-                        </svg>
-                    </div>
-                    <div class="card-back bg-indigo-400 rounded-lg shadow p-6 text-center">
-                        <h3 class="text-xl font-medium mb-2 text-white">Edição de Imagens</h3>
-                        <p>Melhorias, ajustes e criação de artes visuais com Photoshop.</p>
-                    </div>
-                </div>
-            </li>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Guilherme Millares",
+        "url": "https://guimillares.github.io/portfolio/",
+        "jobTitle": "Infraestrutura, redes e segurança",
+        "address": { "@type": "PostalAddress", "addressLocality": "Diadema", "addressRegion": "SP", "addressCountry": "BR" },
+        "alumniOf": "Universidade São Judas Tadeu",
+        "knowsAbout": ["CrowdSec", "fail2ban", "Grafana", "Loki", "Prometheus", "Zabbix", "Linux", "Docker", "Mikrotik", "Active Directory"],
+        "sameAs": ["https://github.com/GuiMillares", "https://www.linkedin.com/in/guilherme-millares"]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="nav" data-nav>
+      <div class="wrap">
+        <a class="brand" href="./" aria-label="Guilherme Millares, início">
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" rx="6" fill="none" stroke="#00ffff" stroke-width="2" />
+            <path d="M8 10.5 12 14l-4 3.5M14.5 18.5H20" fill="none" stroke="#e7ebf1" stroke-width="2" />
+          </svg>
+          Guilherme Millares
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>Menu</button>
+        <ul class="nav-links" id="menu">
+          <li><a href="#labs">Labs</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#experiencia">Experiência</a></li>
+          <li><a href="#contato">Contato</a></li>
         </ul>
-    </section>
-    <section id="portfolio" class="py-16 bg-gray-100">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-8 text-center">Portfólio</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      </div>
+    </header>
 
-                <div class="bg-white p-6 rounded-lg shadow">
-                    <h3 class="text-xl font-semibold mb-2">Projeto W</h3>
-                    <p class="mb-4">Landing page para negócio local com design responsivo.</p>
-                    <a href="#" class="text-blue-500 hover:underline">Ver projeto</a>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow">
-                    <h3 class="text-xl font-semibold mb-2">Projeto X</h3>
-                    <p class="mb-4">Site institucional para escritório de advocacia.</p>
-                    <a href="#" class="text-blue-500 hover:underline">Ver projeto</a>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow">
-                    <h3 class="text-xl font-semibold mb-2">Projeto Y</h3>
-                    <p class="mb-4">Loja virtual simples com integração de pagamentos.</p>
-                    <a href="#" class="text-blue-500 hover:underline">Ver projeto</a>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow">
-                    <h3 class="text-xl font-semibold mb-2">Projeto Z</h3>
-                    <p class="mb-4">Clone site da netflix</p>
-                    <a href="#" class="text-blue-500 hover:underline">Ver projeto</a>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section id="contato" class="py-16 bg-gray-900 text-white">
-        <div class="container max-w-xl mx-auto px-4 pb-0 mb-0">
-            <h2 class="text-3xl font-bold mb-8 text-center">Entre em Contato</h2>
-
-            <form action="https://formsubmit.co/guilhermec.millares@gmail.com" method="POST" class="space-y-6">
-
-                <!-- Nome -->
-                <div class="flex items-center space-x-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                    </svg>
-                    <input type="text" id="nome" name="nome" placeholder="Seu nome" required
-                        class="w-full py-2 px-3 text-sm rounded-md bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500" />
-                </div>
-
-                <!-- Telefone -->
-                <div class="flex items-center space-x-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
-                    </svg>
-                    <input type="tel" id="telefone" name="telefone" placeholder="(11) 91234-5678" maxlength="15"
-                        class="w-full py-2 px-3 text-sm rounded-md bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500" />
-                </div>
-
-
-                <!-- E-mail -->
-                <div class="flex items-center space-x-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
-                    </svg>
-                    <input type="email" name="email" placeholder="Seu e-mail" required
-                        class="w-full py-2 px-3 text-sm rounded-md bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500" />
-                </div>
-
-                <!-- Mensagem -->
-                <div class="flex flex-col space-y-4">
-                    <label for="mensagem" class="text-lg">Sua Mensagem</label>
-                    <textarea id="mensagem" name="mensagem" required placeholder="Escreva sua mensagem aqui..."
-                        class="w-full p-2 text-sm rounded-md bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500 min-h-[120px] resize-none"></textarea>
-                    <input type="hidden" name="_captcha" value="false">
-
-
-                </div>
-
-
-                <!-- Botão -->
-                <div>
-                    <button type="submit"
-                        class="w-full py-3 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded">
-                        Enviar Mensagem
-                    </button>
-                </div>
-            </form>
-        </div>
-    </section>
-    <footer class="bg-gray-900 text-white py-6 mt-0">
-        <div class="max-w-4xl mx-auto px-4 text-center">
-            <p class="text-sm">&copy; 2025 Guilherme Millares. Todos os direitos reservados.</p>
-            <p class="text-sm mt-2">
-                Desenvolvido por Guilherme |
-                <a href="https://github.com/GuiMillares" class="text-blue-200 hover:text-blue-500"
-                    target="_blank">GitHub</a> •
-                <a href="https://www.linkedin.com/in/guilherme-castro-609ba8181/"
-                    class="text-blue-200 hover:text-blue-500" target="_blank">LinkedIn</a>
+    <main id="conteudo">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title" data-enter="title">Guilherme Millares</h1>
+            <p class="hero-role" data-enter>Infraestrutura, redes e segurança</p>
+            <p class="hero-lead" data-enter>
+              Mantenho no ar o servidor que transmite as rádios dos clientes da Castro Tech e uso esse mesmo
+              servidor como laboratório de SOC. Em 18 dias, <strong>289 IPs testaram a porta do SSH</strong>.
+              Nenhum entrou.
             </p>
+            <div class="actions" data-enter>
+              <a class="btn" href="#labs">Ver os labs</a>
+              <a class="btn btn--ghost" href="https://github.com/GuiMillares">Abrir o GitHub</a>
+            </div>
+          </div>
+
+          <div class="term" data-enter="panel" data-replay>
+            <div class="term-head">
+              <div class="term-title">
+                <strong>auth.log da VPS, noite de 23/11/2026</strong>
+                <span>Reconstituição do relatório da semana 1, com o último número dos IPs escondido</span>
+              </div>
+              <button class="term-btn" type="button" aria-pressed="false" data-replay-toggle hidden>Pausar</button>
+            </div>
+            <ol class="log" data-log aria-label="Tentativas de login e banimentos da noite de 23/11/2026">
+              <li data-ip="24.199.84.x"><span class="t">20:16</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ubuntu</span> from <span class="ip">24.199.84.x</span></span></li>
+              <li data-ip="24.199.84.x"><span class="t">20:18</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ubuntu</span> from <span class="ip">24.199.84.x</span></span></li>
+              <li data-ip="24.199.84.x"><span class="t">20:21</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ubuntu</span> from <span class="ip">24.199.84.x</span></span></li>
+              <li data-ip="24.199.84.x"><span class="t">20:23</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ubuntu</span> from <span class="ip">24.199.84.x</span></span></li>
+              <li data-ip="24.199.84.x"><span class="t">20:25</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ubuntu</span> from <span class="ip">24.199.84.x</span></span></li>
+              <li data-ip="24.199.84.x" data-ban class="is-ban"><span class="t">20:25</span><span><span class="src">fail2ban </span><span class="tag">[sshd] Ban</span> <span class="ip">24.199.84.x</span></span></li>
+              <li data-ip="67.205.170.x"><span class="t">20:31</span><span><span class="src">sshd-session </span>Invalid user <span class="user">sol</span> from <span class="ip">67.205.170.x</span></span></li>
+              <li data-ip="174.138.32.x"><span class="t">20:32</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ahmet</span> from <span class="ip">174.138.32.x</span></span></li>
+              <li data-ip="67.205.170.x"><span class="t">20:33</span><span><span class="src">sshd-session </span>Invalid user <span class="user">sol</span> from <span class="ip">67.205.170.x</span></span></li>
+              <li data-ip="174.138.32.x"><span class="t">20:35</span><span><span class="src">sshd-session </span>Invalid user <span class="user">mehmet</span> from <span class="ip">174.138.32.x</span></span></li>
+              <li data-ip="67.205.170.x"><span class="t">20:36</span><span><span class="src">sshd-session </span>Invalid user <span class="user">sol</span> from <span class="ip">67.205.170.x</span></span></li>
+              <li data-ip="174.138.32.x"><span class="t">20:38</span><span><span class="src">sshd-session </span>Invalid user <span class="user">mustafa</span> from <span class="ip">174.138.32.x</span></span></li>
+              <li data-ip="67.205.170.x"><span class="t">20:38</span><span><span class="src">sshd-session </span>Invalid user <span class="user">sol</span> from <span class="ip">67.205.170.x</span></span></li>
+              <li data-ip="174.138.32.x"><span class="t">20:40</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ali</span> from <span class="ip">174.138.32.x</span></span></li>
+              <li data-ip="67.205.170.x"><span class="t">20:41</span><span><span class="src">sshd-session </span>Invalid user <span class="user">paladin</span> from <span class="ip">67.205.170.x</span></span></li>
+              <li data-ip="67.205.170.x" data-ban class="is-ban"><span class="t">20:41</span><span><span class="src">fail2ban </span><span class="tag">[sshd] Ban</span> <span class="ip">67.205.170.x</span></span></li>
+              <li data-ip="174.138.32.x"><span class="t">20:43</span><span><span class="src">sshd-session </span>Invalid user <span class="user">huseyin</span> from <span class="ip">174.138.32.x</span></span></li>
+              <li data-ip="174.138.32.x" data-ban class="is-ban"><span class="t">20:43</span><span><span class="src">fail2ban </span><span class="tag">[sshd] Ban</span> <span class="ip">174.138.32.x</span></span></li>
+            </ol>
+            <div class="term-foot">
+              <div><strong data-stat="tries">15</strong><span>tentativas de login</span></div>
+              <div><strong data-stat="ips">3</strong><span>IPs da DigitalOcean</span></div>
+              <div class="is-ban"><strong data-stat="bans">3</strong><span>banidos pelo fail2ban</span></div>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <section id="labs" class="ground-2" aria-labelledby="labs-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="labs-title">Labs de segurança</h2>
+            <p>
+              Cada lab tem uma página com o que eu montei, o que os dados mostraram e o código no GitHub. Os IPs
+              aparecem sempre com o último número escondido.
+            </p>
+          </div>
+
+          <div class="labs">
+            <a class="lab-card lab-card--featured" href="labs/soc-vps-crowdsec/">
+              <div class="lab-media" data-reveal>
+                <img
+                  src="assets/img/labs/soc-vps-crowdsec/painel.webp"
+                  width="1600"
+                  height="1240"
+                  loading="lazy"
+                  alt="Painel SOC da VPS no Grafana, com tentativas de login, varreduras, bans e IPs bloqueados de 19 a 30/11/2026"
+                />
+              </div>
+              <div class="lab-body">
+                <span class="lab-status is-live">No ar desde 19/11/2026</span>
+                <h3>SOC numa VPS de produção</h3>
+                <p>
+                  CrowdSec, fail2ban, Loki e Grafana num servidor exposto na internet. Os ataques reais de 18 dias,
+                  classificados em nove tipos e mapeados no MITRE ATT&amp;CK.
+                </p>
+                <dl class="lab-facts">
+                  <div><dt>IPs na porta do SSH</dt><dd>289</dd></div>
+                  <div><dt>IPs sondando falhas no site</dt><dd>54</dd></div>
+                  <div><dt>logins aceitos de fora</dt><dd>0</dd></div>
+                </dl>
+                <span class="lab-more">Ler o lab</span>
+              </div>
+            </a>
+
+            <article class="lab-card lab-card--wide">
+              <div class="lab-body">
+                <span class="lab-status">Em andamento</span>
+                <h3>Ataques simulados no Hyper-V</h3>
+                <p>
+                  Nove ataques provocados de propósito, de um Kali contra um alvo igual à VPS, com o CrowdSec e o
+                  fail2ban lado a lado em modo só detecção. No ataque 2, força bruta rápida no SSH, o CrowdSec
+                  alertou em 3 segundos e o fail2ban baniu em 7.
+                </p>
+                <div class="actions">
+                  <a
+                    class="btn btn--ghost"
+                    href="https://github.com/GuiMillares/lab-soc-crowdsec/tree/main/ataques-simulados"
+                    >Ver o roteiro no GitHub</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="sobre" aria-labelledby="sobre-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="sobre-title">Sobre mim</h2>
+          </div>
+          <div class="grid-12 about">
+            <div class="about-text prose">
+              <p>
+                Sou de Diadema, formado em Ciência da Computação pela São Judas e CEO da
+                <a href="https://techmc.com.br">Castro Tech</a>, uma empresa pequena que faz site, app e streaming
+                de rádio para negócios da região. O servidor que mantém as rádios dos clientes no ar é o mesmo onde
+                eu estudo segurança.
+              </p>
+              <p>
+                Comecei em TI em 2019, num estágio de help desk. Passei pelo suporte em empresas pequenas e por um
+                provedor de internet por fibra, onde fiz suporte N2 e monitoramento NOC. Hoje trabalho com deploy,
+                QA e SEO técnico no Grupo Ideal Trends. Meu foco é infraestrutura e segurança: rede, monitoramento
+                e servidor Linux bem protegido.
+              </p>
+            </div>
+            <dl class="about-tools">
+              <div><dt>Servidor</dt><dd>Ubuntu, Docker, Caddy</dd></div>
+              <div><dt>Detecção e bloqueio</dt><dd>CrowdSec, fail2ban, nftables</dd></div>
+              <div><dt>Monitoramento</dt><dd>Grafana, Loki, Prometheus, Zabbix</dd></div>
+              <div><dt>Rede</dt><dd>Mikrotik, OLT e equipamentos Huawei</dd></div>
+              <div><dt>Ambiente corporativo</dt><dd>Active Directory, GPO, Windows</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="experiencia" class="ground-2" aria-labelledby="exp-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="exp-title">Por onde passei</h2>
+            <p>Desde 2019, entre help desk, suporte N2, NOC e publicação de sites em servidores Linux.</p>
+          </div>
+
+          <div class="timeline" data-timeline>
+            <span class="rail" aria-hidden="true"></span>
+            <span class="rail-fill" aria-hidden="true" data-rail></span>
+            <ol class="tl-list">
+            <li class="tl-item">
+              <span class="tl-mark" aria-hidden="true"></span>
+              <span class="tl-when">Janeiro de 2026 até hoje</span>
+              <h3>Grupo Ideal Trends<span>, analista de growth jr</span></h3>
+              <p>
+                Publico sites em servidores Linux com Git, valido o QA antes de subir, reviso pull requests e faço
+                auditoria de SEO técnico. Em agosto de 2026 fui Destaque Ouro entre as holdings do grupo.
+              </p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-mark" aria-hidden="true"></span>
+              <span class="tl-when">Julho de 2024 a janeiro de 2026</span>
+              <h3>FIX FIBRA<span>, assistente de suporte técnico N2</span></h3>
+              <p>
+                Suporte N2 num provedor de fibra óptica. Monitorava os servidores e a infraestrutura interna no
+                Zabbix e no Grafana e diagnosticava falhas em roteadores Mikrotik, OLT e equipamentos Huawei, com
+                os chamados dentro do SLA.
+              </p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-mark" aria-hidden="true"></span>
+              <span class="tl-when">Outubro de 2023 a abril de 2024</span>
+              <h3>WAS Solution<span>, analista de suporte técnico</span></h3>
+              <p>Help desk remoto e presencial e Active Directory: contas de usuário, permissões e algumas GPOs.</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-mark" aria-hidden="true"></span>
+              <span class="tl-when">Fevereiro de 2022 a setembro de 2023</span>
+              <h3>Ravel Tecnologia<span>, estagiário de suporte de TI</span></h3>
+              <p>Help desk N1 e N2 para até 50 usuários, Active Directory, estações Windows e impressoras.</p>
+            </li>
+            <li class="tl-item">
+              <span class="tl-mark" aria-hidden="true"></span>
+              <span class="tl-when">Novembro de 2019 a janeiro de 2020</span>
+              <h3>Wittel<span>, estagiário de help desk</span></h3>
+              <p>Chamados das ferramentas de colaboração da Cisco e manutenção de computadores.</p>
+            </li>
+            </ol>
+          </div>
+
+          <p class="courses">
+            <strong>Cursos:</strong> Introduction to Cybersecurity (Cisco), Criptografia e Segurança na Comunicação
+            (Ânima) e Linux Fundamentos (FIAP).
+          </p>
+        </div>
+      </section>
+
+      <section id="contato" aria-labelledby="contato-title">
+        <div class="wrap">
+          <div class="contact">
+          <h2 id="contato-title">Contato</h2>
+          <p>Para conversar sobre segurança, infraestrutura ou algum dos labs, o caminho mais rápido é o LinkedIn.</p>
+          <div class="actions">
+            <a class="btn" href="https://www.linkedin.com/in/guilherme-millares">Chamar no LinkedIn</a>
+            <a class="btn btn--ghost" href="mailto:comercial@techmc.com.br">Mandar um e-mail</a>
+          </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <span>© 2026 Guilherme Millares</span>
+        <a class="link" href="https://github.com/GuiMillares/portfolio">Código deste site no GitHub</a>
+      </div>
     </footer>
 
-    <script src="script.js"></script>
-</body>
-
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js"></script>
+    <script defer src="assets/js/site.js"></script>
+    <script defer src="assets/js/home.js"></script>
+  </body>
 </html>
