@@ -1,4 +1,4 @@
-// Home: a reconstituição do auth.log no hero e a linha do tempo da experiência.
+// Home: o mapa da área no hero e a linha do tempo da experiência.
 (() => {
   const motion = window.site && window.site.motion;
   const timeline = document.querySelector("[data-timeline]");
@@ -25,60 +25,78 @@
     });
   }
 
-  // Reconstituição: as linhas do log chegam uma a uma; no ban, as tentativas daquele IP se apagam.
-  const panel = document.querySelector("[data-replay]");
-  if (!panel) return;
+  // Mapa: o tráfego anda pelo caminho, os servidores mandam log, a detecção avisa o firewall
+  // e o próximo pedido daquele endereço é barrado na borda.
+  const map = document.querySelector("[data-map]");
+  if (!map) return;
 
-  const log = panel.querySelector("[data-log]");
-  const btn = panel.querySelector("[data-replay-toggle]");
-  const lines = [...log.children].map((li) => li.cloneNode(true));
-  const stats = {
-    tries: panel.querySelector('[data-stat="tries"]'),
-    ips: panel.querySelector('[data-stat="ips"]'),
-    bans: panel.querySelector('[data-stat="bans"]'),
-  };
-  let count = { tries: 0, bans: 0, ips: new Set() };
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = map.querySelector("svg");
+  const btn = map.querySelector("[data-map-toggle]");
+  const signals = document.createElementNS(NS, "g");
+  signals.setAttribute("class", "signals");
+  svg.querySelector(".nodes").before(signals);
 
-  const showStats = () => {
-    stats.tries.textContent = count.tries;
-    stats.ips.textContent = count.ips.size;
-    stats.bans.textContent = count.bans;
-  };
+  const node = (id) => svg.querySelector(`[data-node="${id}"]`);
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2, paused: true });
 
-  const reset = () => {
-    log.replaceChildren();
-    gsap.set(log, { autoAlpha: 1 });
-    count = { tries: 0, bans: 0, ips: new Set() };
-    showStats();
-  };
-
-  const push = (tpl) => {
-    const li = tpl.cloneNode(true);
-    const ip = li.dataset.ip;
-    log.appendChild(li);
-    if (log.children.length > 24) log.firstElementChild.remove();
-
-    if (li.hasAttribute("data-ban")) {
-      count.bans += 1;
-      log.querySelectorAll(`li[data-ip="${ip}"]:not([data-ban])`).forEach((x) => x.classList.add("is-dim"));
-      gsap.from(li, { backgroundColor: "rgba(242, 73, 92, 0.5)", duration: 1.4, clearProps: "backgroundColor" });
-    } else {
-      count.tries += 1;
-      count.ips.add(ip);
-    }
-    gsap.from(li, { autoAlpha: 0, x: -10, duration: 0.3, ease: "power2.out" });
-    const ipEl = li.querySelector(".ip");
-    if (ipEl) gsap.to(ipEl, { duration: 0.45, scrambleText: { text: ipEl.textContent, chars: "0123456789", speed: 0.6 } });
-    showStats();
+  // Um pulso por uma ligação, a partir do instante "at".
+  const pulse = (id, at, bad = false) => {
+    const base = svg.querySelector(`[data-edge="${id}"]`);
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", base.getAttribute("d"));
+    if (bad) p.classList.add("is-bad");
+    signals.appendChild(p);
+    const len = base.getTotalLength();
+    const seg = Math.min(18, len * 0.6);
+    const dur = Math.max(0.35, len / 260);
+    tl.fromTo(p, { strokeDasharray: `${seg} ${len + seg}`, strokeDashoffset: seg }, { strokeDashoffset: -len, duration: dur, ease: "none" }, at);
+    return at + dur;
   };
 
-  const tl = gsap.timeline({ repeat: -1, paused: true });
-  tl.call(reset);
-  lines.forEach((tpl) => tl.call(push, [tpl], `+=${tpl.hasAttribute("data-ban") ? 0.55 : 0.8}`));
-  tl.to({}, { duration: 4 });
-  tl.to(log, { autoAlpha: 0, duration: 0.4 });
+  // Acende um nó por um instante.
+  const flash = (id, at, cls = "is-hit", hold = 0.6) => {
+    tl.call(() => node(id).classList.add(cls), null, at);
+    tl.call(() => node(id).classList.remove(cls), null, at + hold);
+  };
 
-  // Só roda com o painel na tela; o botão pausa de vez.
+  // 1. Um pedido entra e chega ao servidor; o servidor gera log.
+  let t1 = pulse("in_fw", 0);
+  flash("fw", t1);
+  t1 = pulse("fw_srv", t1);
+  flash("srv", t1);
+  const t2 = Math.max(pulse("srv_det", t1), pulse("srv_mon", t1));
+  flash("det", t2);
+  flash("mon", t2);
+
+  // 2. A detecção decide e avisa o firewall.
+  const t3 = pulse("det_fw", t2 + 0.1);
+  flash("fw", t3, "is-hit", 0.4);
+
+  // 3. O mesmo endereço tenta de novo e é barrado na borda.
+  const t4 = pulse("in_fw", t3 + 0.3, true);
+  flash("fw", t4, "is-block", 1);
+
+  // 4. Tráfego normal segue para a rede e os usuários, e também vira log.
+  let t5 = pulse("in_fw", t4 + 0.9);
+  flash("fw", t5);
+  t5 = Math.max(pulse("fw_rede", t5), pulse("fw_ad", t5));
+  flash("rede", t5);
+  flash("ad", t5);
+  const t6 = Math.max(pulse("rede_det", t5), pulse("ad_mon", t5));
+  flash("det", t6);
+  flash("mon", t6);
+
+  // As ferramentas de cada área se decifram na entrada.
+  svg.querySelectorAll("[data-tools]").forEach((el, i) => {
+    gsap.to(el, {
+      delay: 0.7 + i * 0.08,
+      duration: 0.9,
+      scrambleText: { text: el.textContent, chars: "abcdefghijklmnopqrstuvwxyz", speed: 0.5 },
+    });
+  });
+
+  // Só roda com o mapa na tela; o botão pausa de vez.
   let userPaused = false;
   let onScreen = false;
   const sync = () => tl.paused(userPaused || !onScreen);
@@ -92,7 +110,7 @@
   });
 
   ScrollTrigger.create({
-    trigger: panel,
+    trigger: map,
     start: "top bottom",
     end: "bottom top",
     onToggle: (self) => {

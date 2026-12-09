@@ -8,11 +8,11 @@ No ar em https://guimillares.github.io/portfolio/ (GitHub Pages, publicado a cad
 
 | Caminho | O que é |
 | --- | --- |
-| `index.html` | A home: a reconstituição do `auth.log` no topo, os labs, sobre mim, a experiência e o contato |
+| `index.html` | A home: o mapa da área no topo, os labs, sobre mim, a experiência e o contato |
 | `labs/<nome>/index.html` | A página de cada lab |
 | `assets/css/site.css` | O estilo de todas as páginas |
 | `assets/js/site.js` | Menu, entrada do topo, fotos que sobem da moldura e números que contam |
-| `assets/js/home.js` | O log que roda no topo da home e a linha do tempo da experiência |
+| `assets/js/home.js` | O mapa animado do topo da home e a linha do tempo da experiência |
 | `assets/js/lab.js` | O diagrama de arquitetura passo a passo e o gráfico de ritmo das páginas de lab |
 | `assets/img/labs/<nome>/` | Os prints de cada lab, em WebP, e a imagem de compartilhamento (`share.jpg`, 1200x630) |
 | `sitemap.xml`, `robots.txt` | Para o Google achar as páginas |

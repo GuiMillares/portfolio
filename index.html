@@ -6,7 +6,7 @@
     <title>Guilherme Millares | Infraestrutura, redes e segurança</title>
     <meta
       name="description"
-      content="Portfólio do Guilherme Millares: labs de segurança num servidor de produção, com CrowdSec, fail2ban, Loki e Grafana, e a experiência em suporte N2, NOC e infraestrutura."
+      content="Portfólio do Guilherme Millares, de infraestrutura, redes e segurança: laboratórios publicados com o código e os dados, e a experiência em suporte N2, NOC e Active Directory."
     />
     <link rel="canonical" href="https://guimillares.github.io/portfolio/" />
     <meta name="theme-color" content="#0b0e14" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Guilherme Millares | Infraestrutura, redes e segurança" />
     <meta
       property="og:description"
-      content="Labs de segurança num servidor de produção: os ataques reais, o que o CrowdSec e o fail2ban fizeram e o painel no Grafana."
+      content="Infraestrutura, redes e segurança: laboratórios publicados com o código e os dados, e a experiência em suporte N2, NOC e Active Directory."
     />
     <meta property="og:url" content="https://guimillares.github.io/portfolio/" />
     <meta property="og:image" content="https://guimillares.github.io/portfolio/assets/img/share.jpg" />
@@ -87,9 +87,9 @@
             <h1 id="hero-title" data-enter="title">Guilherme Millares</h1>
             <p class="hero-role" data-enter>Infraestrutura, redes e segurança</p>
             <p class="hero-lead" data-enter>
-              Mantenho no ar o servidor que transmite as rádios dos clientes da Castro Tech e uso esse mesmo
-              servidor como laboratório de SOC. Em 18 dias, <strong>289 IPs testaram a porta do SSH</strong>.
-              Nenhum entrou.
+              Comecei em TI em 2019 e passei por help desk, Active Directory e o NOC de um provedor de fibra. Hoje
+              mantenho servidores Linux em produção e monto laboratórios de segurança. Cada lab vira uma página aqui,
+              com o que eu montei, o que os dados mostraram e o código.
             </p>
             <div class="actions" data-enter>
               <a class="btn" href="#labs">Ver os labs</a>
@@ -97,40 +97,46 @@
             </div>
           </div>
 
-          <div class="term" data-enter="panel" data-replay>
-            <div class="term-head">
-              <div class="term-title">
-                <strong>auth.log da VPS, noite de 23/11/2026</strong>
-                <span>Reconstituição do relatório da semana 1, com o último número dos IPs escondido</span>
-              </div>
-              <button class="term-btn" type="button" aria-pressed="false" data-replay-toggle hidden>Pausar</button>
-            </div>
-            <ol class="log" data-log aria-label="Tentativas de login e banimentos da noite de 23/11/2026">
-              <li data-ip="24.199.84.x"><span class="t">20:16</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ubuntu</span> from <span class="ip">24.199.84.x</span></span></li>
-              <li data-ip="24.199.84.x"><span class="t">20:18</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ubuntu</span> from <span class="ip">24.199.84.x</span></span></li>
-              <li data-ip="24.199.84.x"><span class="t">20:21</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ubuntu</span> from <span class="ip">24.199.84.x</span></span></li>
-              <li data-ip="24.199.84.x"><span class="t">20:23</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ubuntu</span> from <span class="ip">24.199.84.x</span></span></li>
-              <li data-ip="24.199.84.x"><span class="t">20:25</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ubuntu</span> from <span class="ip">24.199.84.x</span></span></li>
-              <li data-ip="24.199.84.x" data-ban class="is-ban"><span class="t">20:25</span><span><span class="src">fail2ban </span><span class="tag">[sshd] Ban</span> <span class="ip">24.199.84.x</span></span></li>
-              <li data-ip="67.205.170.x"><span class="t">20:31</span><span><span class="src">sshd-session </span>Invalid user <span class="user">sol</span> from <span class="ip">67.205.170.x</span></span></li>
-              <li data-ip="174.138.32.x"><span class="t">20:32</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ahmet</span> from <span class="ip">174.138.32.x</span></span></li>
-              <li data-ip="67.205.170.x"><span class="t">20:33</span><span><span class="src">sshd-session </span>Invalid user <span class="user">sol</span> from <span class="ip">67.205.170.x</span></span></li>
-              <li data-ip="174.138.32.x"><span class="t">20:35</span><span><span class="src">sshd-session </span>Invalid user <span class="user">mehmet</span> from <span class="ip">174.138.32.x</span></span></li>
-              <li data-ip="67.205.170.x"><span class="t">20:36</span><span><span class="src">sshd-session </span>Invalid user <span class="user">sol</span> from <span class="ip">67.205.170.x</span></span></li>
-              <li data-ip="174.138.32.x"><span class="t">20:38</span><span><span class="src">sshd-session </span>Invalid user <span class="user">mustafa</span> from <span class="ip">174.138.32.x</span></span></li>
-              <li data-ip="67.205.170.x"><span class="t">20:38</span><span><span class="src">sshd-session </span>Invalid user <span class="user">sol</span> from <span class="ip">67.205.170.x</span></span></li>
-              <li data-ip="174.138.32.x"><span class="t">20:40</span><span><span class="src">sshd-session </span>Invalid user <span class="user">ali</span> from <span class="ip">174.138.32.x</span></span></li>
-              <li data-ip="67.205.170.x"><span class="t">20:41</span><span><span class="src">sshd-session </span>Invalid user <span class="user">paladin</span> from <span class="ip">67.205.170.x</span></span></li>
-              <li data-ip="67.205.170.x" data-ban class="is-ban"><span class="t">20:41</span><span><span class="src">fail2ban </span><span class="tag">[sshd] Ban</span> <span class="ip">67.205.170.x</span></span></li>
-              <li data-ip="174.138.32.x"><span class="t">20:43</span><span><span class="src">sshd-session </span>Invalid user <span class="user">huseyin</span> from <span class="ip">174.138.32.x</span></span></li>
-              <li data-ip="174.138.32.x" data-ban class="is-ban"><span class="t">20:43</span><span><span class="src">fail2ban </span><span class="tag">[sshd] Ban</span> <span class="ip">174.138.32.x</span></span></li>
-            </ol>
-            <div class="term-foot">
-              <div><strong data-stat="tries">15</strong><span>tentativas de login</span></div>
-              <div><strong data-stat="ips">3</strong><span>IPs da DigitalOcean</span></div>
-              <div class="is-ban"><strong data-stat="bans">3</strong><span>banidos pelo fail2ban</span></div>
-            </div>
-          </div>
+          <figure class="map" data-enter="panel" data-map>
+            <svg viewBox="0 0 540 420" role="img" aria-labelledby="map-desc">
+              <title id="map-desc">
+                As áreas em que eu trabalho: o tráfego da internet passa pelo firewall até a rede, os servidores Linux e
+                os usuários no Active Directory. Os logs vão para a detecção e o monitoramento, e a detecção manda o
+                firewall bloquear.
+              </title>
+              <defs>
+                <marker id="seta-mapa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 10 5 0 10z" fill="context-stroke" />
+                </marker>
+              </defs>
+
+              <g class="edges">
+                <path data-edge="in_fw" d="M285 71V113" />
+                <path data-edge="fw_rede" d="M250 171C250 198 115 198 115 223" />
+                <path data-edge="fw_srv" d="M285 171V223" />
+                <path data-edge="fw_ad" d="M320 171C320 198 455 198 455 223" />
+                <path data-edge="rede_det" d="M115 281C115 313 165 313 165 343" />
+                <path data-edge="srv_det" d="M265 281C265 313 235 313 235 343" />
+                <path data-edge="srv_mon" d="M305 281C305 313 335 313 335 343" />
+                <path data-edge="ad_mon" d="M455 281C455 313 405 313 405 343" />
+                <path data-edge="det_fw" d="M125 373H34Q16 373 16 355V161Q16 143 34 143H208" />
+              </g>
+
+              <g class="nodes">
+                <g data-node="internet"><rect x="210" y="15" width="150" height="56" rx="8" /><text x="285" y="39">Internet</text><text class="sub" x="285" y="57">o que chega de fora</text></g>
+                <g data-node="fw"><rect x="210" y="115" width="150" height="56" rx="8" /><text x="285" y="139">Firewall e borda</text><text class="sub" x="285" y="157" data-tools>nftables, Mikrotik</text></g>
+                <g data-node="rede"><rect x="40" y="225" width="150" height="56" rx="8" /><text x="115" y="249">Rede</text><text class="sub" x="115" y="267" data-tools>OLT, roteadores, Huawei</text></g>
+                <g data-node="srv"><rect x="210" y="225" width="150" height="56" rx="8" /><text x="285" y="249">Servidores Linux</text><text class="sub" x="285" y="267" data-tools>Ubuntu, Docker, Caddy</text></g>
+                <g data-node="ad"><rect x="380" y="225" width="150" height="56" rx="8" /><text x="455" y="249">Usuários</text><text class="sub" x="455" y="267" data-tools>Active Directory, GPO</text></g>
+                <g data-node="det"><rect x="125" y="345" width="150" height="56" rx="8" /><text x="200" y="369">Detecção</text><text class="sub" x="200" y="387" data-tools>CrowdSec, fail2ban</text></g>
+                <g data-node="mon"><rect x="295" y="345" width="150" height="56" rx="8" /><text x="370" y="369">Monitoramento</text><text class="sub" x="370" y="387" data-tools>Grafana, Zabbix, Loki</text></g>
+              </g>
+            </svg>
+            <figcaption class="map-foot">
+              <span>Cada lab testa um pedaço deste caminho.</span>
+              <button class="pause-btn" type="button" aria-pressed="false" data-map-toggle hidden>Pausar</button>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

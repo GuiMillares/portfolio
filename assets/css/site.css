@@ -417,42 +417,40 @@ main > section {
   }
 }
 
-/* Terminal com a reconstituição do log */
+/* Mapa da área no hero */
 
-.term {
+.map {
+  margin: 0;
   border: 1px solid var(--line);
   border-radius: var(--r);
   background: #070a0f;
   overflow: hidden;
 }
 
-.term-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg-2);
+.map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 20px 16px 8px;
 }
 
-.term-title {
-  display: grid;
-  gap: 2px;
-  font-size: 0.9rem;
+.map .edges path {
+  marker-end: url(#seta-mapa);
+}
+
+.map-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
   line-height: 1.4;
 }
 
-.term-title strong {
-  font-weight: 600;
-}
-
-.term-title span {
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
-.term-btn {
+.pause-btn {
   flex: none;
   min-height: 44px;
   padding: 0 14px;
@@ -466,131 +464,44 @@ main > section {
   transition: background-color 0.2s, transform 0.18s var(--ease);
 }
 
-.term-btn:hover {
+.pause-btn:hover {
   background: var(--surface);
 }
 
-.term-btn:active {
+.pause-btn:active {
   transform: translateY(1px) scale(0.97);
 }
 
-.log {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  height: 21.5rem;
-  margin: 0;
-  padding: 14px 16px;
-  list-style: none;
-  overflow: hidden;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  line-height: 1.55;
+.nodes .is-hit rect {
+  stroke: var(--accent);
+  fill: rgba(0, 255, 255, 0.08);
 }
 
-.log li {
-  display: grid;
-  grid-template-columns: 3.4em minmax(0, 1fr);
-  gap: 0.9em;
-  padding: 2px 6px;
-  border-radius: 4px;
-  color: #c4ccd8;
-  transition: color 0.4s, background-color 0.6s;
+.nodes .is-block rect {
+  stroke: var(--danger);
+  fill: rgba(242, 73, 92, 0.14);
 }
 
-.log .t {
-  color: #5f6b7e;
-}
-
-.log .src {
-  color: #7d8aa0;
-}
-
-.log .ip {
-  color: var(--text);
-}
-
-.log .user {
-  color: var(--warn);
-}
-
-.log li.is-ban {
-  color: var(--text);
-  background: rgba(242, 73, 92, 0.12);
-}
-
-.log li.is-ban .tag {
-  color: var(--danger);
-  font-weight: 500;
-}
-
-.log li.is-dim {
-  color: #4f5a6b;
-}
-
-.log li.is-dim .ip,
-.log li.is-dim .user {
-  color: #5f6b7e;
-  text-decoration: line-through;
-  text-decoration-color: rgba(242, 73, 92, 0.6);
-}
-
-.term-foot {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-}
-
-.term-foot div {
-  display: grid;
-  gap: 2px;
-  padding: 14px 16px;
-}
-
-.term-foot div + div {
-  border-left: 1px solid var(--line);
-}
-
-.term-foot strong {
-  font-family: var(--mono);
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.term-foot span {
-  color: var(--muted);
-  font-size: 0.82rem;
-  line-height: 1.3;
-}
-
-.term-foot .is-ban strong {
-  color: var(--danger);
+.signals path.is-bad {
+  stroke: var(--danger);
 }
 
 @media (max-width: 520px) {
-  .log {
-    height: 24rem;
-    font-size: 0.74rem;
-    padding: 12px 10px;
+  .map svg {
+    padding: 14px 4px 4px;
   }
 
-  .log li {
-    grid-template-columns: 3.2em minmax(0, 1fr);
-    gap: 0.6em;
+  .map .nodes text {
+    font-size: 16px;
+    transform: translateY(8px);
   }
 
-  .log .src {
+  .map .nodes text.sub {
     display: none;
   }
 
-  .term-foot div {
-    padding: 12px 10px;
-  }
-
-  .term-foot strong {
-    font-size: 1.25rem;
+  .map-foot {
+    padding: 8px 12px;
   }
 }
 
